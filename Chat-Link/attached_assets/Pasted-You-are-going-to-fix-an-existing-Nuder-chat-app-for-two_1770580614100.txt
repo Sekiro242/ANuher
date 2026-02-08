@@ -1,0 +1,49 @@
+You are going to **fix an existing Nuder chat app** for two users (Saif and Ahmed). The current app has several issues:
+
+1. Ahmed can see messages from Saif, but Saif cannot see Ahmed’s messages.
+2. Messages are not persistent — they disappear on logout/login.
+3. Real-time messaging does not work reliably.
+4. There is no search or user selection functionality.
+5. Some UI components (like `MessageCircle`) are missing imports or broken.
+6. Socket.IO may not be correctly handling rooms or emitting to the right users.
+7. Frontend and backend are not fully synced; messages are sometimes only visible to sender.
+
+---
+
+## **Your Task**
+
+1. **Backend Fixes**
+   - Ensure **every user joins a room** on login: `user_<id>`.
+   - When `send_message` is received:
+     - **Persist the message** in SQLite first.
+     - Then emit `receive_message` to **both sender and receiver**.
+   - Ensure `/messages/:friendId` fetches **all previous messages** between the two users.
+   - Ensure `/users` endpoint returns all users.
+   - Fix any missing imports, dependencies, or syntax errors.
+   - Make the backend fully functional with `npm install` and `npm run dev`.
+
+2. **Frontend Fixes**
+   - Fix missing imports (`MessageCircle`, icons, etc.).
+   - Connect to backend Socket.IO correctly and **listen for `receive_message`** events.
+   - On login or reload, **fetch message history** from `/messages/:friendId`.
+   - Update the chat UI so **both users see messages in real-time**.
+   - Add **search or user selection** to pick which friend to chat with.
+   - Ensure input box, send button, and image upload work correctly.
+   - Keep UI fun, playful, and mobile-first (colorful chat bubbles, avatars, emojis).
+
+3. **Persistence**
+   - All messages must be **saved in SQLite** and remain visible after logout/login.
+
+4. **Testing**
+   - After your fixes, verify:
+     - Both users can see each other in `/users`.
+     - Both users receive messages instantly.
+     - Messages persist on logout/login.
+     - Search works to select the friend to chat with.
+
+5. **Deployment**
+   - Keep the app deployable (Replit-ready) without extra setup.
+
+---
+
+**Goal:** Output the **full, fixed backend and frontend files**, fully working, persistent, real-time, and fun UI for two friends. Make sure no messages are lost and both users can always see each other and all messages.

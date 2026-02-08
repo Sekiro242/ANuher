@@ -1,0 +1,112 @@
+You are going to build a **real, deployable 1-to-1 chat app called Nuder** for two users (me and my friend). 
+
+**Key goal:** Fully working, persistent, mobile-first, and fun UI/UX like Instagram DMs or WhatsApp, playful for two friends.
+
+---
+
+## 1️⃣ Backend Requirements
+
+- Tech stack:
+  - Node.js + Express
+  - Socket.IO for real-time messaging
+  - SQLite (persistent)
+  - Drizzle ORM (or equivalent zero-config)
+  - JWT authentication (header-based)
+  - Multer for image uploads
+- REST API endpoints:
+  - POST `/auth/register` → hash password, return JWT + user
+  - POST `/auth/login` → verify password, return JWT + user
+  - GET `/auth/me` → return user from JWT header
+  - GET `/users` → return list of all users
+  - GET `/messages/:friendId` → return chat history from DB
+  - POST `/upload` → save images to `/app/data/uploads`, return URL
+- Socket.IO events:
+  - `join_room` → each user joins `user_<id>` room on login
+  - `send_message` → save message in SQLite **first**, then emit `receive_message` to **both sender and receiver**
+  - `receive_message` → update both users in real-time
+- Messages **must persist in SQLite** and survive logout/reload
+- All dependencies installed and imported correctly (`socket.io`, `socket.io-client`, `bcryptjs`, `jsonwebtoken`, `lucide-react`, etc.)
+- Database auto-migration if tables don’t exist
+
+---
+
+## 2️⃣ Frontend Requirements
+
+- Tech stack:
+  - React + Vite + Tailwind CSS
+  - lucide-react for icons (all imports included)
+- Login & register forms connect to backend auth
+- Chat interface:
+  - Fetch messages from backend on login/page load
+  - Display messages as **colorful chat bubbles** (right = me, left = friend)
+  - Include **image previews before sending**
+  - Typing indicators or subtle cues optional
+  - Smooth scrolling
+  - Mobile-first, responsive, dark mode friendly
+  - Avatars: user-uploaded or random seed
+  - Fun, playful UI for a 2-friend experience
+  - Include hover effects, fade-in, subtle animations
+  - Text supports emojis automatically
+
+---
+
+## 3️⃣ Deployment Requirements
+
+- Include Dockerfile + docker-compose.yml
+- Frontend served as static files from Express
+- SQLite database + uploads folder volume-mounted to `/app/data` for persistence
+- App survives container restart
+- Deployable without additional configuration
+
+---
+
+## 4️⃣ Project Structure
+
+/
+├── package.json
+├── Dockerfile
+├── docker-compose.yml
+├── src/
+│ ├── client/
+│ ├── server/
+│ └── shared/
+└── data/ # SQLite database + uploads
+
+
+---
+
+## 5️⃣ UI/UX Flavor (Fun for Two Friends)
+
+1. Chat bubbles: bright gradients, rounded corners, subtle shadows, pop-in animation
+2. Avatars: small circular icons next to messages, random avatar seed if no profile picture
+3. Message input: rounded, playful placeholder text, image preview, animated send button
+4. Smooth scrolling and fade-in animations for messages
+5. Dark mode friendly, mobile-first, responsive
+6. Friendly, playful touches: hover effects, soft shadows, fun fonts
+7. All icons (`MessageCircle`, `Camera`, `Send`) imported properly
+8. Messages show **real-time updates for both users**, emojis supported
+
+---
+
+## 6️⃣ Rules
+
+- Generate **full files**, not snippets
+- Do not leave missing imports
+- Backend + frontend must work together
+- Messages must persist and be real-time for both users
+- Users always appear in `/users` list
+- Phase enforcement:
+  1. Backend first (persistent, deployable)
+  2. Frontend next (connected, fun UI/UX)
+  3. Deployment/Docker (production-ready)
+- Each phase must be fully working and testable before moving to the next
+
+---
+
+**Goal:** Output the **full project folder structure and all files**, ready to run with:
+
+npm install
+npm run dev
+
+
+on Replit. The app must be fully functional, persistent, real-time, and visually fun for two friends.

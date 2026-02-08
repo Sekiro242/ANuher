@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      # Persist SQLite data and uploads
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+      - JWT_SECRET=your_production_secret_here
+    restart: always
